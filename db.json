@@ -1,0 +1,20 @@
+{
+  "selecoes": [
+    {
+      "id": 1,
+      "nome": "Brasil",
+      "continente": "América do Sul",
+      "numCopas": 5,
+      "destaques": "Pelé, Neymar",
+      "chanceTitulo": 75.0
+    },
+    {
+      "id": 2,
+      "nome": "Alemanha",
+      "continente": "Europa",
+      "numCopas": 4,
+      "destaques": "Müller",
+      "chanceTitulo": 50.0
+    }
+  ]
+}
