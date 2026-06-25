@@ -1,15 +1,22 @@
-import requests
-
-from rich import print
-
-from config import API_URL
+from rich.prompt import Prompt
+from rich import print as rprint
+from config import conectar
+from operacoes.listar import listar
 
 def excluir():
-    id = input("ID da seleção: ")
-
-    resposta = requests.delete(f"{API_URL}/{id}")
-
-    if resposta.status_code == 200:
-        print("[green]Registro excluído![/green]")
-    else:
-        print("[red]Erro ao excluir[/red]")
+    listar()
+    id_filme = Prompt.ask("\nID do filme a excluir")
+    conn = conectar()
+    cur  = conn.cursor()
+    try:
+        cur.execute("DELETE FROM filmes WHERE id = %s", (id_filme,))
+        if cur.rowcount == 0:
+            rprint("[red]Filme não encontrado.[/red]")
+        else:
+            conn.commit()
+            rprint("[green]Filme excluído![/green]")
+    except Exception as e:
+        conn.rollback()
+        rprint(f"[red]Erro: {e}[/red]")
+    finally:
+        cur.close(); conn.close()
