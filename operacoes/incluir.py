@@ -1,27 +1,37 @@
-import requests
-from rich import print
-from config import API_URL
+from rich.prompt import Prompt
+from rich import print as rprint
+from config import conectar
+from generos.crud import listar_generos
 
 def incluir():
-    print("\n[bold green]Inclusão de Seleção[/bold green]")
+    rprint("\n[bold green]Incluir Filme[/bold green]")
 
-    nome = input("Nome...............: ")
-    continente = input("Continente.........: ")
-    numCopas = int(input("Nº de Copas........: "))
-    destaques = input("Jogadores Destaques: ")
-    chanceTitulo = float(input("Chance de Título...: "))
+    generos = listar_generos()
+    if not generos:
+        rprint("[red]Cadastre pelo menos um gênero antes de incluir filmes.[/red]")
+        return
 
-    dados = {
-        "nome": nome,
-        "continente": continente,
-        "numCopas": numCopas,
-        "destaques": destaques,
-        "chanceTitulo": chanceTitulo
-    }
+    choices = [str(g[0]) for g in generos]
 
-    resposta = requests.post(API_URL, json=dados)
+    titulo  = Prompt.ask("Título")
+    ano     = Prompt.ask("Ano de lançamento")
+    duracao = Prompt.ask("Duração (minutos)")
+    nota    = Prompt.ask("Nota (0.0 a 10.0)")
+    id_gen  = Prompt.ask("ID do gênero", choices=choices)
 
-    if resposta.status_code in [200, 201]:
-        print("[green]Seleção cadastrada com sucesso![/green]")
-    else:
-        print(f"[red]Erro: {resposta.status_code}[/red]")
+    conn = conectar()
+    cur  = conn.cursor()
+    try:
+        cur.execute(
+            """INSERT INTO filmes (titulo, ano, duracao, nota, id_genero)
+               VALUES (%s, %s, %s, %s, %s) RETURNING id""",
+            (titulo, int(ano), int(duracao), float(nota), int(id_gen))
+        )
+        novo_id = cur.fetchone()[0]
+        conn.commit()
+        rprint(f"[green]Filme cadastrado com ID {novo_id}![/green]")
+    except Exception as e:
+        conn.rollback()
+        rprint(f"[red]Erro: {e}[/red]")
+    finally:
+        cur.close(); conn.close()
