@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gráfico de Filmes</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #0b1320, #182230 55%, #0f1724); font-family: Arial, sans-serif; color: #fff; }
+    .card { width: min(1100px, calc(100vw - 32px)); padding: 24px; }
+    .caption { margin: 0 0 16px; color: #cfd8dc; text-align: center; }
+    .panel { background: rgba(16, 24, 32, 0.88); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 18px; box-shadow: 0 24px 80px rgba(0,0,0,0.35); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="caption">Gráfico aberto como página web local, sem gerar imagem.</p>
+    <section class="panel">
+      
+    <svg viewBox="0 0 960 520" width="100%" height="520" role="img" aria-labelledby="titulo descricao">
+      <title id="titulo">Média de notas por gênero</title>
+      <desc id="descricao">Página com gráfico de barras comparando a média de notas dos filmes por gênero.</desc>
+      <rect width="100%" height="100%" fill="#101820" rx="24" />
+      <text x="480.0" y="38" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">Média de Notas por Gênero</text>
+      <text x="480.0" y="60" text-anchor="middle" fill="#cfd8dc" font-size="13">Linha laranja: nota mínima boa (7.0)</text>
+      <line x1="80" y1="184.0" x2="880" y2="184.0" stroke="#f39c12" stroke-width="2" stroke-dasharray="8 6" />
+      <text x="888" y="176.0" fill="#f39c12" font-size="12">7.0</text>
+      
+            <g>
+              <rect x="168.3" y="146.0" width="90.0" height="304.0" rx="8" fill="#2e86de" />
+              <text x="213.3" y="136.0" text-anchor="middle" fill="#f8f9fa" font-size="14" font-weight="700">8.00</text>
+              <text x="213.3" y="478" text-anchor="middle" fill="#dfe6e9" font-size="14">Ação</text>
+              <text x="213.3" y="498" text-anchor="middle" fill="#b2bec3" font-size="12">1 filme(s)</text>
+            </g>
+            
+            <g>
+              <rect x="435.0" y="168.8" width="90.0" height="281.2" rx="8" fill="#2e86de" />
+              <text x="480.0" y="158.8" text-anchor="middle" fill="#f8f9fa" font-size="14" font-weight="700">7.40</text>
+              <text x="480.0" y="478" text-anchor="middle" fill="#dfe6e9" font-size="14">Romance</text>
+              <text x="480.0" y="498" text-anchor="middle" fill="#b2bec3" font-size="12">1 filme(s)</text>
+            </g>
+            
+            <g>
+              <rect x="701.7" y="180.2" width="90.0" height="269.8" rx="8" fill="#2e86de" />
+              <text x="746.7" y="170.2" text-anchor="middle" fill="#f8f9fa" font-size="14" font-weight="700">7.10</text>
+              <text x="746.7" y="478" text-anchor="middle" fill="#dfe6e9" font-size="14">Terror</text>
+              <text x="746.7" y="498" text-anchor="middle" fill="#b2bec3" font-size="12">1 filme(s)</text>
+            </g>
+            
+    </svg>
+    
+    </section>
+  </main>
+</body>
+</html>
