@@ -13,7 +13,10 @@ def incluir():
 
     choices = [str(g[0]) for g in generos]
 
-    titulo  = Prompt.ask("Título")
+    titulo  = Prompt.ask("Nome do filme")
+    if not titulo.strip() or titulo.strip().isdigit():
+        rprint("[red]Informe um nome de filme válido.[/red]")
+        return
     ano     = Prompt.ask("Ano de lançamento")
     duracao = Prompt.ask("Duração (minutos)")
     nota    = Prompt.ask("Nota (0.0 a 10.0)")
