@@ -1,58 +1,75 @@
-(# Copa26 - Gerenciador de Seleções)
+# Sistema de Filmes
 
-Pequeno programa em Python para gerenciar um cadastro de seleções (CRUD) via uma API REST.
+Sistema em Python para gerenciamento de filmes e gêneros, com menu em console e persistência em PostgreSQL.
 
-**Funcionalidades**
-- Listar seleções cadastradas
-- Incluir nova seleção
-- Pesquisar seleção por ID
-- Alterar dados de uma seleção
-- Excluir seleção
+## Funcionalidades
 
-**Requisitos**
-- Python 3.8+ (o projeto foi testado com Python 3.14)
-- Node.js + npm (para rodar o `json-server` de teste)
+- CRUD completo da tabela auxiliar de gêneros
+- CRUD completo da tabela principal de filmes
+- Seleção de gênero no cadastro e na alteração de filmes
+- Pesquisa avançada com mais de um filtro
+- Gráfico comparando os filmes por gênero, aberto em página web local
+- Geração de página web com a listagem dos filmes
+- Backup dos dados da tabela principal em CSV ou JSON
 
-**Dependências principais**
-- Python: `requests`, `rich`
-- Node: `request` (usado pelos scripts de teste)
-- Dev (opcional): `json-server` para fornecer um backend REST local
+## Estrutura do projeto
 
-**Configuração rápida**
-1. Instale dependências Python (no ambiente escolhido):
+- `main.py`: menu principal da aplicação
+- `config.py`: conexão com o PostgreSQL e criação das tabelas
+- `generos/crud.py`: CRUD da tabela auxiliar `generos`
+- `operacoes/`: operações da tabela principal `filmes`
 
-```powershell
-C:/Users/Admin/AppData/Local/Python/pythoncore-3.14-64/python.exe -m pip install requests rich
-```
+## Requisitos
 
-2. Instale dependências Node e dev (se ainda não instalou):
+- Python 3.8 ou superior
+- PostgreSQL acessível pela configuração definida em `config.py`
+- Bibliotecas Python: `rich` e `psycopg2`
 
-```bash
-npm install
-```
+## Execução
 
-3. Inicie um backend de teste (`json-server`):
-
-```bash
-npm run start:json
-```
-
-O `json-server` já está configurado para servir `db.json` na porta `3000` e disponibiliza o endpoint `/selecoes` usado pelo programa.
-
-4. Execute o programa:
+Use o Python do seu ambiente virtual, se houver:
 
 ```powershell
-C:/Users/Admin/AppData/Local/Python/pythoncore-3.14-64/python.exe main.py
+\.venv\Scripts\python.exe main.py
 ```
 
-Ao abrir, escolha as opções do menu para executar as operações CRUD. Se o backend não estiver rodando, chamadas HTTP irão falhar (ConnectionError).
+Ou, se o ambiente virtual já estiver ativado:
 
-**Arquivo de configuração**
-- O endpoint da API está em `config.py` (variável `API_URL`). Ajuste se necessário.
+```powershell
+python main.py
+```
 
-**Testes rápidos**
-- Abra no navegador: http://localhost:3000/selecoes
-- Ou execute o script Node de teste (se existir): `node test_request.js`
+Ao iniciar, o sistema tenta criar as tabelas automaticamente e exibe o menu principal.
 
-Se quiser, posso adicionar um `requirements.txt` e um `package-lock.json`, ou preencher `db.json` com mais exemplos.
+## Menu principal
 
+1. Gerenciar gêneros
+2. Incluir filme
+3. Listar filmes
+4. Alterar filme
+5. Excluir filme
+6. Pesquisa avançada
+7. Gráfico por gênero
+8. Gerar página web
+9. Backup dos dados
+
+## Observações
+
+- A tabela `filmes` guarda o título do filme no campo `titulo`.
+- O gráfico não gera imagem PNG: ele cria um arquivo HTML local e abre no navegador.
+- A página web dos filmes também é gerada em HTML local.
+- O backup pode ser salvo em `backup_filmes.csv` ou `backup_filmes.json`.
+
+## Configuração do banco
+
+As credenciais do banco estão em `config.py` na variável `DB_CONFIG`. Ajuste os dados do PostgreSQL se necessário.
+
+## Dependências
+
+Instalação básica:
+
+```powershell
+python -m pip install rich psycopg2-binary
+```
+
+Se preferir, use um ambiente virtual antes de instalar as dependências.
