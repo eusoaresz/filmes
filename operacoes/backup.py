@@ -1,9 +1,17 @@
 # operacoes/backup.py  –  Backup em CSV e JSON
 
-import csv, json
+import csv
+import json
+from decimal import Decimal
 from rich.prompt import Prompt
 from rich import print as rprint
 from config import conectar
+
+
+def _normalizar_json(valor):
+    if isinstance(valor, Decimal):
+        return float(valor)
+    return valor
 
 def backup():
     rprint("\n[bold blue]Backup dos Filmes[/bold blue]")
@@ -35,7 +43,10 @@ def backup():
 
     else:
         caminho = "backup_filmes.json"
-        dados = [dict(zip(campos, row)) for row in rows]
+        dados = [
+            {campo: _normalizar_json(valor) for campo, valor in zip(campos, row)}
+            for row in rows
+        ]
         with open(caminho, "w", encoding="utf-8") as f:
             json.dump(dados, f, ensure_ascii=False, indent=2)
 
